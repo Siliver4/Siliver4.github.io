@@ -122,34 +122,34 @@
                     </span>
                   </button>
                 </div>
-
-                <template v-if="hasButtonsForSection(game, googleplaystoreButtons)">
-                  <!-- Section 4 : Spécifique au Google Play Store : Acheter le jeu + Privacy Policy -->
-                  <!-- Specific twin links to buy my game for an Android Smartphone: -->
-                  <!-- Privacy Policy: -->
-                  <p class="card-text mt-3">
-                    <small class="text-muted">Specific twin links to buy my game for an Android Smartphone:</small>
-                  </p>
-                  <div class="row g-1">
-                    <div
-                      v-for="button in getButtonsForSection(game, googleplaystoreButtons)"
-                      :key="'button-googleplaystore-' + button.enum_button"
-                      class="col-6 d-flex"
-                    >
-                      <button
-                        class="armg-button btn btn-secondary w-100 h-100"
-                        :class="getButtonStyleClass(button.enum_button)"
-                        @click="openButton(button)"
-                      >
-                        <img :src="getButtonImage(button.enum_button)" alt="Rokh" class="armg-button-image" />
-                        <span class="armg-button-span">
-                          {{ getButtonLabel(button.enum_button) }}
-                        </span>
-                      </button>
-                    </div>
-                  </div>
-                </template>
               </div>
+
+              <template v-if="hasButtonsForSection(game, googleplaystoreButtons)">
+                <!-- Section 4 : Spécifique au Google Play Store : Acheter le jeu + Privacy Policy -->
+                <!-- Specific twin links to buy my game for an Android Smartphone: -->
+                <!-- Privacy Policy: -->
+                <p class="card-text mt-3">
+                  <small class="text-muted">Specific twin links to buy my game for an Android Smartphone:</small>
+                </p>
+                <div class="row g-1">
+                  <div
+                    v-for="button in getButtonsForSection(game, googleplaystoreButtons)"
+                    :key="'button-googleplaystore-' + button.enum_button"
+                    class="col-6 d-flex"
+                  >
+                    <button
+                      class="armg-button btn btn-secondary w-100 h-100"
+                      :class="getButtonStyleClass(button.enum_button)"
+                      @click="openButton(button)"
+                    >
+                      <img :src="getButtonImage(button.enum_button)" alt="Rokh" class="armg-button-image" />
+                      <span class="armg-button-span">
+                        {{ getButtonLabel(button.enum_button) }}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </template>
             </div>
           </div>
         </div>
